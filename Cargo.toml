@@ -31,7 +31,7 @@ async-trait = "0.1.92"
 serde = { version = "1.0.229", features = ["derive"] }
 time = { version = "0.3.55", features = ["large-dates", "macros", "parsing"] }
 thiserror = "2.0.21"
-serde_json = { version = "1.0.154", optional = true }
+serde_json = { version = "1.0.157", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread"] }
