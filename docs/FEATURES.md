@@ -15,7 +15,7 @@ The filesystem feature owns its JSON implementation directly. The former
 standalone `json-serialization` flag no longer exists because it did not provide
 a usable snapshot backend by itself.
 
-The 0.2 release also removes the former `bincode-serialization`, `compression`,
+The 0.2 release also removed the former `bincode-serialization`, `compression`,
 `openapi`, `metrics`, and `tracing` flags. They either exposed an unmaintained
 snapshot format or did not affect cache operations. The `full` alias remains for
 forward compatibility and currently selects `filesystem-backend`. See
@@ -32,6 +32,9 @@ cargo check --locked
 
 # Explicit filesystem + JSON build
 cargo check --no-default-features --features filesystem-backend --locked
+
+# Every optional feature
+cargo check --all-features --locked
 ```
 
 Every declared combination is expected to compile and pass its applicable

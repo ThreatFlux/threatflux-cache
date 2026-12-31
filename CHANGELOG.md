@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-22
+
 ### Changed
 
 - Removed the unmaintained `chrono` dependency. Cache entries and search
@@ -84,7 +86,8 @@ See [`docs/MIGRATING_TO_0.2.md`](docs/MIGRATING_TO_0.2.md) for upgrade guidance.
 - Corrected feature combinations and generic type usage in examples and tests.
 - Improved filesystem filename sanitization and test coverage.
 
-[Unreleased]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/ThreatFlux/threatflux-cache/compare/v1.0.3...HEAD
+[1.0.0]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.4...v1.0.0
 [0.2.1]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.1.8...v0.2.0
 [0.1.8]: https://github.com/ThreatFlux/threatflux-cache/releases/tag/v0.1.8

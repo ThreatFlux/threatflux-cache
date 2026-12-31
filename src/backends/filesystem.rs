@@ -513,9 +513,8 @@ where
             #[cfg(not(windows))]
             fs::rename(&temporary_path, self.snapshot_path()).await?;
 
-            // `rename` does not replace an existing file on Windows. This
-            // fallback preserves functionality there, though the replacement
-            // window cannot be fully atomic with the standard library alone.
+            // Windows can refuse to rename over an existing file. The fallback
+            // removes the old snapshot first, so that replacement is not atomic.
             #[cfg(windows)]
             {
                 let snapshot_path = self.snapshot_path();
