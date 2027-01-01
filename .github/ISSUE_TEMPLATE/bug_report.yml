@@ -8,7 +8,7 @@ body:
     attributes:
       label: Version
       description: Which threatflux-cache version or commit are you using?
-      placeholder: 0.2.0 or a commit SHA
+      placeholder: 1.0.3 or a commit SHA
     validations:
       required: true
 

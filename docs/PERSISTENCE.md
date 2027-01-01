@@ -45,7 +45,7 @@ for the backend to finish. There is no implicit drop-time save.
 
 ## Snapshot format and limits
 
-Version 0.2 stores the full cache in one JSON file named `cache.json`. Its
+The backend stores the full cache in one JSON file named `cache.json`. Its
 envelope has `"version": 1` and an `entries` array. Each item in `entries` is a
 two-element `[key, entry_history]` pair, allowing any supported serializable key
 type. A replacement snapshot removes keys that are no longer present.
@@ -74,8 +74,8 @@ choose lower application limits for large keys or values.
 On Unix, writes use a new mode-`0600` temporary file, flush and sync it, rename
 it over the old snapshot, and sync the directory. The rename gives readers an
 atomic old-or-new file on filesystems that implement the usual rename semantics.
-On Windows, replacing an existing file requires a remove-and-rename fallback and
-is not fully atomic.
+On Windows, if the rename over an existing snapshot is refused, the backend
+removes the old file and renames again, which is not atomic.
 
 Even after a successful `flush`, durability ultimately depends on the operating
 system, filesystem, storage hardware, and deployment environment. A process
@@ -99,8 +99,8 @@ can also become incompatible when application key, value, or metadata types
 change. Keep one directory per cache and format version. Do not place unrelated
 JSON files in the directory or edit `cache.json` in place.
 
-Neither the 0.1 per-key JSON layout nor 0.1 Bincode files are readable by 0.2;
-both are rejected as unsupported persistence formats. `FilesystemBackend::clear`
+Neither the 0.1 per-key JSON layout nor 0.1 Bincode files are readable by 0.2 or
+later; both are rejected as unsupported persistence formats. `FilesystemBackend::clear`
 also refuses to delete legacy or unrelated `.json` and `.bin` files; it only
 removes the current `cache.json` snapshot after validating the directory. Export,
 archive, or remove legacy files explicitly before upgrading; see

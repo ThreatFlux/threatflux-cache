@@ -8,10 +8,59 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Raised the minimum `thiserror` requirement from 2.0.24 to 2.0.28 and the
+  optional `serde_json` requirement from 1.0.157 to 1.0.158.
+
+## [1.0.3] - 2026-12-29
+
+### Changed
+
+- Raised the minimum `tokio` requirement to 1.55.1 and `async-trait` to 0.1.95,
+  and moved the development toolchain to Rust 1.101.0.
+
+## [1.0.2] - 2026-12-26
+
+### Changed
+
+- Raised the minimum `tokio` requirement to 1.55.0, `serde` to 1.0.230 and
+  `thiserror` to 2.0.24, and moved `rustix` to 1.1.7 in the lockfile.
+
+## [1.0.1] - 2026-12-07
+
+### Changed
+
+- Raised the optional `serde_json` requirement to 1.0.157 and moved the
+  development toolchain to Rust 1.100.1.
+
+## [1.0.0] - 2026-11-22
+
+### Changed
+
 - Removed the unmaintained `chrono` dependency. Cache entries and search
   queries use `threatflux_cache::Timestamp`, and entry TTLs and ages use
   `threatflux_cache::SignedDuration`. See the
   [migration guide](docs/MIGRATING_TO_1.0.md).
+
+## [0.2.4] - 2026-11-13
+
+### Changed
+
+- Updated the release tooling so publication runs one at a time, and moved the
+  development toolchain to Rust 1.100.0.
+
+## [0.2.3] - 2026-11-12
+
+### Changed
+
+- Refreshed the locked dependencies to their latest stable versions.
+
+## [0.2.2] - 2026-10-31
+
+### Changed
+
+- Raised the minimum `tokio` requirement to 1.54.1, `thiserror` to 2.0.21 and
+  the optional `serde_json` to 1.0.154, and moved the development toolchain to
+  Rust 1.99.1.
 
 ## [0.2.1] - 2026-10-06
 
@@ -84,7 +133,14 @@ See [`docs/MIGRATING_TO_0.2.md`](docs/MIGRATING_TO_0.2.md) for upgrade guidance.
 - Corrected feature combinations and generic type usage in examples and tests.
 - Improved filesystem filename sanitization and test coverage.
 
-[Unreleased]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/ThreatFlux/threatflux-cache/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/ThreatFlux/threatflux-cache/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/ThreatFlux/threatflux-cache/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/ThreatFlux/threatflux-cache/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.4...v1.0.0
+[0.2.4]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.3...v0.2.4
+[0.2.3]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.2...v0.2.3
+[0.2.2]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/ThreatFlux/threatflux-cache/compare/v0.1.8...v0.2.0
 [0.1.8]: https://github.com/ThreatFlux/threatflux-cache/releases/tag/v0.1.8
