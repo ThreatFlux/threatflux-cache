@@ -61,14 +61,16 @@ jobs:
         run: |
           set -euo pipefail
           # The check comes from main and reads the candidate as Git data.
-          python3 .github/scripts/check_release_version.py "$CANDIDATE_SHA" || {
-            # A version that is too low for its commits belongs to current main.
-            if [[ "$(git rev-parse HEAD)" != "$CANDIDATE_SHA" ]]; then
-              echo "::notice::Main has moved; the run for its current commit decides."
-              exit 0
-            fi
-            exit 1
-          }
+          status=0
+          python3 .github/scripts/check_release_version.py "$CANDIDATE_SHA" || status=$?
+          main_sha="$(git rev-parse HEAD)"
+          # Status 3 means that the version is too low for its commits. Behind
+          # current main, the run for current main decides about it.
+          if [[ "$status" == 3 && "$main_sha" != "$CANDIDATE_SHA" ]]; then
+            echo "::notice::Main has moved; the run for its current commit decides."
+            exit 0
+          fi
+          [[ "$status" == 0 ]] || exit "$status"
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
   release:

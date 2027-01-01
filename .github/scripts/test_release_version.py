@@ -1,10 +1,11 @@
 import contextlib
+import io
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from check_release_version import main, minimum_version
+from check_release_version import TOO_LOW, main, minimum_version
 
 
 class ReleaseVersionTest(unittest.TestCase):
@@ -40,8 +41,9 @@ class ReleaseVersionTest(unittest.TestCase):
 
     def test_candidate_is_checked_without_the_commits_after_it(self):
         def git(*args):
-            identity = ("-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false")
-            return subprocess.check_output(("git", *identity, *args), text=True).strip()
+            settings = ("user.name=t", "user.email=t@example.com", "commit.gpgsign=false", "tag.gpgsign=false")
+            options = [part for setting in settings for part in ("-c", setting)]
+            return subprocess.check_output(("git", *options, *args), text=True).strip()
 
         def commit(version, message):
             Path("Cargo.toml").write_text(f'[package]\nversion = "{version}"\n', encoding="utf-8")
@@ -56,5 +58,8 @@ class ReleaseVersionTest(unittest.TestCase):
             release = commit("1.0.1", "fix: restore lookup")
             later = commit("1.0.1", "feat: add lookup")
             main(release)
-            with self.assertRaisesRegex(SystemExit, "require at least 1.1.0"):
-                main(later)
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                with self.assertRaises(SystemExit) as refusal:
+                    main(later)
+            self.assertEqual(refusal.exception.code, TOO_LOW)
+            self.assertIn("require at least 1.1.0", errors.getvalue())

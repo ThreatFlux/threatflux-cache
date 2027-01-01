@@ -5,6 +5,8 @@ import subprocess
 import sys
 import tomllib
 
+# Exit status for a refused version, so that a caller can tell it from an error.
+TOO_LOW = 3
 STABLE_VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 SUBJECT = re.compile(r"^([A-Za-z][A-Za-z0-9-]*)(?:\([^)]+\))?(!)?:\s?.+$")
 BREAKING_FOOTER = re.compile(r"^BREAKING[- ]CHANGE\b", re.MULTILINE)
@@ -53,10 +55,12 @@ def main(candidate):
     required = minimum_version(released, messages)
     if current < required:
         version = ".".join(map(str, required))
-        raise SystemExit(
+        print(
             f"Refusing to tag {manifest['package']['version']}: commits since {tag} "
-            f"require at least {version}. Merge a corrected version bump first."
+            f"require at least {version}. Merge a corrected version bump first.",
+            file=sys.stderr,
         )
+        raise SystemExit(TOO_LOW)
 
 
 if __name__ == "__main__":
