@@ -15,12 +15,24 @@ ThreatFlux Cache keeps its working set in memory. Applications can use the
 built-in memory backend, enable filesystem snapshots, or implement
 `StorageBackend` for another persistence mechanism.
 
+## Contents
+
+- [Highlights](#highlights)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Filesystem snapshots](#filesystem-snapshots)
+- [Feature flags](#feature-flags)
+- [Behavioral boundaries](#behavioral-boundaries)
+- [Extending the cache](#extending-the-cache)
+- [Development and security](#development-and-security)
+- [License](#license)
+
 ## Highlights
 
 - Generic, serializable keys, values, and metadata
 - `put` semantics for one current value per key
 - `add_entry` semantics for bounded per-key history
-- LRU, LFU, FIFO, TTL, and manual eviction strategies
+- LRU, LFU, FIFO, and TTL eviction, or no eviction with an error at capacity
 - Timestamp, access-count, key-pattern, and metadata-category filters
 - Bounded, versioned JSON filesystem snapshots
 - An async API built on Tokio with no unsafe code in the crate
@@ -159,7 +171,8 @@ For tested feature combinations and current limitations, see
 - `get`, `get_entries`, `contains`, `len`, and search exclude expired entries;
   search can opt into expired results.
 - LRU, LFU, and FIFO eviction remove one entire key and its history when the
-  global limit is crossed.
+  global limit is crossed. TTL eviction drops expired entries, then falls back to
+  FIFO.
 - `default_ttl` applies to entries that do not already have an explicit expiry.
 - Zero entry limits and a zero persistence sync interval are rejected; with
   eviction disabled, an insertion that would grow a full cache returns

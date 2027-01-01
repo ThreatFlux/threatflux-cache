@@ -30,8 +30,8 @@ tokio = { version = "1.55.1", default-features = false, features = ["sync"] }
 async-trait = "0.1.95"
 serde = { version = "1.0.230", features = ["derive"] }
 time = { version = "0.3.55", features = ["large-dates", "macros", "parsing"] }
-thiserror = "2.0.24"
-serde_json = { version = "1.0.157", optional = true }
+thiserror = "2.0.28"
+serde_json = { version = "1.0.158", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.55.1", default-features = false, features = ["macros", "rt-multi-thread"] }

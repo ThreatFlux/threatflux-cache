@@ -1,12 +1,12 @@
 //! # ThreatFlux Cache
 //!
-//! A flexible async cache library for Rust with pluggable backends and serialization.
+//! A bounded async cache library with in-memory and filesystem backends.
 //!
 //! ## Features
 //!
-//! - **Async-first**: Built on tokio for high-performance async operations
+//! - **Async**: Built on Tokio
 //! - **Generic**: Works with any serializable key-value types
-//! - **Pluggable backends**: Filesystem, memory, or custom implementations
+//! - **Pluggable backends**: Memory, filesystem (`filesystem-backend` feature, on by default), or custom
 //! - **JSON persistence**: Versioned snapshots for the filesystem backend
 //! - **Eviction policies**: LRU, LFU, FIFO, TTL-based eviction
 //! - **Search filters**: Query by key, timestamp, access count, category, and expiry

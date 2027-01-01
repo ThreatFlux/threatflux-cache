@@ -6,14 +6,14 @@ This guide covers the local workflow for ThreatFlux Cache. See
 
 ## Prerequisites
 
-- Rust 1.95.0 or newer, installed with [rustup](https://rustup.rs/)
-- `rustfmt` and Clippy
+- Rust, installed with [rustup](https://rustup.rs/). `rust-toolchain.toml` pins
+  the development toolchain, including `rustfmt` and Clippy, and rustup installs
+  it on first use. The crate itself supports Rust 1.95.0 or newer.
 - Git
 
 The crate has no required native system libraries.
 
 ```bash
-rustup component add rustfmt clippy
 cargo check --locked
 ```
 
