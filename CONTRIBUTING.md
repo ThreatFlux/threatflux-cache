@@ -44,7 +44,7 @@ enough to review independently; maintainers may squash them when merging.
 This crate is past 1.0, so a breaking change needs a new major version. Call out
 removed or renamed public items, changed trait bounds, changed defaults, and
 altered error behavior. The `Security` workflow runs `cargo-semver-checks` on
-every pull request.
+every pull request that targets `main`.
 
 Any change to files written by `FilesystemBackend` needs:
 
