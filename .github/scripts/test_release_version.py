@@ -1,6 +1,10 @@
+import contextlib
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
-from check_release_version import minimum_version
+from check_release_version import main, minimum_version
 
 
 class ReleaseVersionTest(unittest.TestCase):
@@ -33,3 +37,24 @@ class ReleaseVersionTest(unittest.TestCase):
             minimum_version((1, 4, 1), ["chore: release v1.4.2", "fix: restore lookup"]),
             (1, 4, 2),
         )
+
+    def test_candidate_is_checked_without_the_commits_after_it(self):
+        def git(*args):
+            identity = ("-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false")
+            return subprocess.check_output(("git", *identity, *args), text=True).strip()
+
+        def commit(version, message):
+            Path("Cargo.toml").write_text(f'[package]\nversion = "{version}"\n', encoding="utf-8")
+            git("add", "Cargo.toml")
+            git("commit", "--quiet", "--allow-empty", "--message", message)
+            return git("rev-parse", "HEAD")
+
+        with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+            git("init", "--quiet")
+            commit("1.0.0", "feat: first release")
+            git("tag", "v1.0.0")
+            release = commit("1.0.1", "fix: restore lookup")
+            later = commit("1.0.1", "feat: add lookup")
+            main(release)
+            with self.assertRaisesRegex(SystemExit, "require at least 1.1.0"):
+                main(later)
