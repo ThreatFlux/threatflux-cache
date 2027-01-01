@@ -2,9 +2,11 @@
 
 import re
 import subprocess
+import sys
 import tomllib
-from pathlib import Path
 
+# Exit status for a refused version, so that a caller can tell it from an error.
+TOO_LOW = 3
 STABLE_VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 SUBJECT = re.compile(r"^([A-Za-z][A-Za-z0-9-]*)(?:\([^)]+\))?(!)?:\s?.+$")
 BREAKING_FOOTER = re.compile(r"^BREAKING[- ]CHANGE\b", re.MULTILINE)
@@ -35,8 +37,8 @@ def minimum_version(released, messages):
     return required
 
 
-def main():
-    manifest = tomllib.loads(Path("Cargo.toml").read_text(encoding="utf-8"))
+def main(candidate):
+    manifest = tomllib.loads(git("show", f"{candidate}:Cargo.toml"))
     current = version_tuple(manifest["package"]["version"])
     tags = git("tag", "--list", "v*").splitlines()
     tag = max(
@@ -49,15 +51,19 @@ def main():
 
     # Match the pinned release action's commit classification, excluding merge
     # commits while including the commits they brought into the release.
-    messages = git("log", "--no-merges", "-z", "--format=%B", f"{tag}..HEAD").split("\0")
+    messages = git("log", "--no-merges", "-z", "--format=%B", f"{tag}..{candidate}").split("\0")
     required = minimum_version(released, messages)
     if current < required:
         version = ".".join(map(str, required))
-        raise SystemExit(
+        print(
             f"Refusing to tag {manifest['package']['version']}: commits since {tag} "
-            f"require at least {version}. Merge a corrected version bump first."
+            f"require at least {version}. Merge a corrected version bump first.",
+            file=sys.stderr,
         )
+        raise SystemExit(TOO_LOW)
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) != 2 or not re.fullmatch(r"[0-9a-f]{40}", sys.argv[1]):
+        raise SystemExit("Expected the full SHA of the release candidate")
+    main(sys.argv[1])
